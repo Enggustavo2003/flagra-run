@@ -20,7 +20,7 @@ export function AdminView({ d, period }: { d: Dashboard; period: string }) {
       <div className="ev-head">
         <div>
           <span className="label">Administração</span>
-          <h1 style={{ marginTop: 6 }}>Flagra Run em números</h1>
+          <h1 style={{ marginTop: 6 }}>WOD Fotos em números</h1>
         </div>
         <div className="chips">
           {PERIODS.map(([v, label]) => (
@@ -43,7 +43,7 @@ export function AdminView({ d, period }: { d: Dashboard; period: string }) {
           <span className="label">Resultado da plataforma</span>
           <b>{brl(s.net)}</b>
           <small>
-            {brl(s.commission)} de comissão − {brl(s.pixFee)} de Pix ({String(d.pixPct).replace(".", ",")}%) {pct(s.commissionDelta)}
+            {brl(s.commission)} de comissão + {brl(s.pixCharged)} de taxa do Pix descontada dos fotógrafos − {brl(s.pixFee)} de custo do Pix ({brl(d.pixEach)} por pedido) {pct(s.commissionDelta)}
           </small>
         </div>
         <div className="kpi">
