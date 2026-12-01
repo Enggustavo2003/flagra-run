@@ -1,7 +1,7 @@
 // Valores públicos (os mesmos que o site usa no navegador). Vêm do build: EXPO_PUBLIC_*.
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
-export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://flagrarun.com.br').replace(/\/$/, '');
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://wodfotos.com.br').replace(/\/$/, '');
 
 // Mandada ao site em cada envio; o site usa para avisar quando um APK antigo precisar de atualização
 export const APP_VERSION = '1.0.0';
@@ -13,7 +13,7 @@ export const FTP_USER = 'flagra';
 
 export const previewUrl = (path: string) => `${SUPABASE_URL}/storage/v1/object/public/previews/${path}`;
 
-// Identidade Flagra Run
+// Identidade visual (mesmo DNA do site WOD Fotos)
 export const C = {
   bg: '#0F1311',
   card: '#161C19',

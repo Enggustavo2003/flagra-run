@@ -1,6 +1,6 @@
 # Flagra Capture
 
-App Android do fotógrafo: a câmera manda a foto pelo Wi-Fi (FTP), o app sobe para o evento no Flagra Run e ela fica à venda. Sem cartão, sem computador.
+App Android do fotógrafo: a câmera manda a foto pelo Wi-Fi (FTP), o app sobe para o evento no WOD Fotos e ela fica à venda. Sem cartão, sem computador.
 
 **Versão 1:** login, escolher evento, receber por FTP, fila que retoma sozinha, Rápido (3000 px) ou Original.
 **Ainda não tem:** nota automática / aba Revisar, aviso automático no WhatsApp, iOS.
@@ -23,7 +23,7 @@ No Supabase, **SQL Editor**, rode `supabase/migracao-captura.sql`. Ele grava de 
 O app entra com um código de 6 dígitos. No Supabase, **Authentication > Emails > Magic Link**, deixe o modelo com o link **e** o código, por exemplo:
 
 ```html
-<h2>Entrar no Flagra Run</h2>
+<h2>Entrar no WOD Fotos</h2>
 <p><a href="{{ .ConfirmationURL }}">Entrar no site</a></p>
 <p>No app Flagra Capture, digite o código: <strong>{{ .Token }}</strong></p>
 ```
@@ -40,7 +40,7 @@ No GitHub: **Settings > Secrets and variables > Actions > aba Variables > New re
 |---|---|
 | `EXPO_PUBLIC_SUPABASE_URL` | o mesmo `NEXT_PUBLIC_SUPABASE_URL` da Vercel |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | o mesmo `NEXT_PUBLIC_SUPABASE_ANON_KEY` (é pública) |
-| `EXPO_PUBLIC_SITE_URL` | `https://flagrarun.com.br` |
+| `EXPO_PUBLIC_SITE_URL` | `https://wodfotos.com.br` |
 
 Nunca coloque a `service_role` aqui.
 
@@ -58,12 +58,12 @@ Dica Canon (R6 / R6 II / R5): Menu de rede > Transferência FTP > Config. do ser
 
 ## Destinos (preparado para vender o app separado)
 
-Para onde a foto vai é uma peça trocável em `src/destinos/`. Hoje só existe `flagrarun.ts`.
+Para onde a foto vai é uma peça trocável em `src/destinos/`. Hoje só existe `flagrarun.ts` (o WOD Fotos; o nome do arquivo ficou do nome antigo).
 Um destino novo (Google Drive, pasta local, FTP/SFTP de saída, outra plataforma com API) é:
 
 1. um arquivo em `src/destinos/` que implementa `Destino.enviar()` (ver `tipos.ts`);
 2. uma linha em `src/destinos/index.ts`;
-3. a tela de escolha do destino e do "alvo" (no Flagra Run, o evento).
+3. a tela de escolha do destino e do "alvo" (no WOD Fotos, o evento).
 
 FTP, fila, Rápido/Original e as telas de captura não mudam.
 

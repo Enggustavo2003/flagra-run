@@ -1,12 +1,12 @@
 /**
  * Destino = para onde a foto vai depois de chegar da câmera.
- * Hoje só existe o Flagra Run. Google Drive, pasta local, FTP/SFTP de saída
+ * Hoje só existe o WOD Fotos. Google Drive, pasta local, FTP/SFTP de saída
  * ou outra plataforma entram como um arquivo novo nesta pasta, sem mexer
  * no FTP, na fila nem nas telas.
  */
 export type DestinoId = 'flagrarun';
 
-/** Onde, dentro do destino, a foto entra (no Flagra Run: o evento). */
+/** Onde, dentro do destino, a foto entra (no WOD Fotos: o evento). */
 export type Alvo = {
   destino: DestinoId;
   id: string;

@@ -8,10 +8,10 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "br.com.flagrarun.capture"
+      "bundleIdentifier": "br.com.wodfotos.capture"
     },
     "android": {
-      "package": "br.com.flagrarun.capture",
+      "package": "br.com.wodfotos.capture",
       "adaptiveIcon": {
         "backgroundColor": "#0F1311",
         "foregroundImage": "./assets/android-icon-foreground.png",

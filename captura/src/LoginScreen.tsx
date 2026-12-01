@@ -44,7 +44,7 @@ export function LoginScreen() {
     <KeyboardAvoidingView style={[s.screen, { justifyContent: 'center' }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={s.pad}>
         <Logo size={28} />
-        <Text style={[s.p, { marginBottom: 8 }]}>Clicou, tá à venda. Entre com o mesmo e-mail do painel do Flagra Run.</Text>
+        <Text style={[s.p, { marginBottom: 8 }]}>Clicou, tá à venda. Entre com o mesmo e-mail do painel do WOD Fotos.</Text>
         {!configOk && (
           <Card style={{ borderColor: C.red }}>
             <Text style={{ color: C.red }}>App sem configuração do Supabase. Gere o APK com as variáveis EXPO_PUBLIC_*.</Text>

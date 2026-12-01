@@ -11,8 +11,8 @@ export type ItemStatus = 'fila' | 'enviando' | 'enviada' | 'erro';
 
 export type Item = {
   id: string;
-  destino: DestinoId; // para onde vai (hoje sempre Flagra Run)
-  alvoId: string; // dentro do destino (no Flagra Run: o evento)
+  destino: DestinoId; // para onde vai (hoje sempre WOD Fotos)
+  alvoId: string; // dentro do destino (no WOD Fotos: o evento)
   alvoNome: string;
   path: string; // arquivo local recebido pelo FTP
   name: string; // nome que veio da câmera
@@ -52,7 +52,7 @@ function emit() {
   }, 400);
 }
 
-/** Fila gravada pela versão anterior (só Flagra Run, campo eventId). */
+/** Fila gravada pela versão anterior (só WOD Fotos, campo eventId). */
 type ItemV1 = Omit<Item, 'destino' | 'alvoId' | 'alvoNome' | 'previewUrl'> & { eventId: string; previewPath?: string };
 function fromV1(i: ItemV1): Item {
   const { eventId, previewPath, ...rest } = i;

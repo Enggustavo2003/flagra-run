@@ -5,12 +5,12 @@ import { accessToken } from '../supabase';
 import { ErroDefinitivo, type Alvo, type ArquivoPronto, type Destino } from './tipos';
 
 /**
- * Flagra Run: sobe para a pasta privada do fotógrafo no Storage (mesma regra do site)
+ * WOD Fotos (id interno 'flagrarun', mantido para não quebrar filas antigas): sobe para a pasta privada do fotógrafo no Storage (mesma regra do site)
  * e chama a API do app no site, que gera a prévia com marca d'água, indexa a selfie e põe à venda.
  */
 export const flagraRun: Destino = {
   id: 'flagrarun',
-  nome: 'Flagra Run',
+  nome: 'WOD Fotos',
 
   async enviar(arquivo: ArquivoPronto, alvo: Alvo) {
     const auth = await accessToken();

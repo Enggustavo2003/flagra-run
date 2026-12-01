@@ -44,7 +44,7 @@ export function EventsScreen(p: { userId: string; email: string; onPick: (e: Eve
         {upd.precisa && (
           <Pressable onPress={() => upd.link && Linking.openURL(upd.link)} style={[s.card, { borderColor: C.yellow }]}>
             <Text style={{ color: C.yellow, fontSize: 16, fontWeight: '700' }}>Atualize o app</Text>
-            <Text style={s.p}>Esta versão ficou antiga e pode não enviar as fotos.{upd.link ? ' Toque para baixar a nova.' : ' Peça o APK novo ao Flagra Run.'}</Text>
+            <Text style={s.p}>Esta versão ficou antiga e pode não enviar as fotos.{upd.link ? ' Toque para baixar a nova.' : ' Peça o APK novo ao WOD Fotos.'}</Text>
           </Pressable>
         )}
       </View>
