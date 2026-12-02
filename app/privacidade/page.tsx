@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { faceSearchEnabled } from "@/lib/faces";
 
 export const metadata = { title: "Privacidade" };
 
@@ -26,8 +28,8 @@ export default function Privacidade() {
       <h2 style={S.h2}>1. Quem cuida dos seus dados</h2>
       <p style={S.p}>
         O WOD Fotos é a controladora dos dados tratados no site, ou seja, quem decide por que e como eles são usados.
-        {CONTROLADORA ? ` ${CONTROLADORA}.` : ""} Para qualquer pedido sobre dados, fale com a gente pelo Instagram{" "}
-        <b>@wodfotos</b> ou pelo WhatsApp informado nas mensagens do WOD Fotos.
+        {CONTROLADORA ? ` ${CONTROLADORA}.` : ""} Para qualquer pedido sobre dados, fale com a gente pelo e-mail{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou pelo Instagram <b>@wodfotos</b>.
       </p>
       <p style={S.p}>
         O WOD Fotos é para maiores de 18 anos como fotógrafo. Quem compra pode ser menor de idade com apoio de um
@@ -58,6 +60,12 @@ export default function Privacidade() {
       </p>
 
       <h2 style={S.h2}>3. Reconhecimento facial (dado sensível)</h2>
+      {!faceSearchEnabled() && (
+        <p style={S.p}>
+          <b>A busca por selfie ainda não está ligada.</b> Por enquanto nenhum rosto é indexado e o site não recebe
+          selfies. Quando ela for ligada, vai funcionar como descrito abaixo, e avisaremos antes.
+        </p>
+      )}
       <p style={S.p}>
         O rosto é dado biométrico, considerado sensível pela LGPD. Por isso a busca por selfie funciona assim:
       </p>

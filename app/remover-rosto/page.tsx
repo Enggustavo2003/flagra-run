@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const ENABLED = process.env.NEXT_PUBLIC_FACE_SEARCH === "1";
 
@@ -87,8 +88,8 @@ export default function RemoverRosto() {
         <div className="panel form">
           <h1 style={{ fontSize: 30 }}>Remover minhas fotos</h1>
           <p className="muted" style={{ margin: 0 }}>
-            Quer tirar uma foto sua do WOD Fotos? Fale com a gente pelo Instagram @wodfotos com o link da foto. A
-            gente tira do ar.
+            Quer tirar uma foto sua do WOD Fotos? Mande o link da foto para{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou pelo Instagram @wodfotos. A gente tira do ar.
           </p>
         </div>
       </div>
@@ -117,7 +118,7 @@ export default function RemoverRosto() {
             <p style={{ margin: 0 }}>
               {found.length
                 ? `Encontramos ${found.length} ${found.length === 1 ? "foto" : "fotos"} em que você aparece.`
-                : "Não encontramos fotos suas no WOD Fotos. Se achar alguma, tente com outra selfie ou fale com a gente pelo Instagram @wodfotos."}
+                : `Não encontramos fotos suas no WOD Fotos. Se achar alguma, tente com outra selfie ou fale com a gente pelo e-mail ${CONTACT_EMAIL}.`}
             </p>
             {found.length > 0 && (
               <>

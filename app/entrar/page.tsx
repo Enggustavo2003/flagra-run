@@ -96,6 +96,9 @@ function LoginForm() {
                 Primeira vez ou esqueceu a senha? Entre pelo <b>link no e-mail</b> e crie a senha no painel.
               </p>
             )}
+            <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+              Ainda não vende no WOD Fotos? <a href="/fotografos">Veja como funciona</a>.
+            </p>
           </>
         )}
       </form>

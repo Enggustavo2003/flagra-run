@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { brl } from "@/lib/format";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { faceSearchEnabled } from "@/lib/faces";
 import { pixFeeCents } from "@/lib/pricing";
 
 export const metadata = { title: "Termos de uso" };
@@ -16,6 +18,8 @@ const S = {
 } as const;
 
 export default function Termos() {
+  // A busca por selfie fica desligada até a revisão jurídica (FACE_SEARCH=1 liga).
+  const selfie = faceSearchEnabled();
   return (
     <div className="wrap" style={{ paddingBlock: "36px 60px" }}>
       <span className="label">WOD Fotos</span>
@@ -38,7 +42,7 @@ export default function Termos() {
 
       <h2 style={S.h2}>2. O que o WOD Fotos faz (e o que não faz)</h2>
       <p style={S.p}>
-        O fotógrafo publica o álbum; o atleta encontra as próprias fotos pelo número de peito ou por selfie, paga no Pix
+        O fotógrafo publica o álbum; o atleta encontra as próprias fotos pelo número de peito{selfie ? " ou por selfie" : ""}, paga no Pix
         e baixa a foto sem marca d&apos;água. O WOD Fotos apenas <b>intermedeia</b> essa venda. As fotos são de autoria
         e responsabilidade do fotógrafo, e o WOD Fotos não é parte do que for combinado entre os usuários fora do site.
         Não prometemos que cada atleta terá fotos de cada evento nem que o site ficará sempre no ar.
@@ -65,7 +69,7 @@ export default function Termos() {
         <li><b>Pagamento:</b> por Pix. O preço aparece antes de pagar, e o desconto por quantidade, quando houver, é
           calculado no carrinho. O CPF é exigido pelo Asaas para gerar o Pix.</li>
         <li><b>Entrega:</b> assim que o Pix é confirmado, as fotos ficam na página do pedido, com links de download
-          renovados a cada acesso. Guarde o link da página. Se perder, fale com a gente pelo WhatsApp informado.</li>
+          renovados a cada acesso. Guarde o link da página. Se perder, fale com a gente pelo e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
         <li><b>Prazo de guarda:</b> mantemos as fotos compradas disponíveis por pelo menos {GUARDA_DIAS} dias. O
           WOD Fotos não é serviço de backup: baixe e guarde as suas.</li>
       </ul>
@@ -76,7 +80,7 @@ export default function Termos() {
         <li>Se você se arrepender da compra, devolvemos o valor se pedir em até <b>{REEMBOLSO_DIAS} dias corridos</b>{" "}
           da compra <b>e</b> ainda não tiver baixado as fotos, já que o arquivo baixado não tem como ser devolvido.</li>
         <li>O reembolso volta por Pix, para a conta de quem pagou, em até 10 dias úteis depois de aprovado.</li>
-        <li>Para pedir: WhatsApp ou Instagram <b>@wodfotos</b>, informando o nome, o e-mail e o número do pedido. Seus
+        <li>Para pedir: e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou Instagram <b>@wodfotos</b>, informando o nome, o e-mail e o número do pedido. Seus
           direitos do Código de Defesa do Consumidor continuam valendo.</li>
       </ul>
 
@@ -95,7 +99,7 @@ export default function Termos() {
         <li><b>Autoria:</b> você declara que é o autor das fotos, ou que recebeu autorização total para vendê-las. O
           direito autoral continua seu, e a responsabilidade pelas imagens publicadas também.</li>
         <li><b>Licença ao WOD Fotos:</b> você autoriza o site a guardar as fotos, gerar prévias com marca d&apos;água,
-          exibir, indexar rostos para a busca por selfie, entregar a foto a quem comprar e mostrar seu nome e perfil
+          exibir,{selfie ? " indexar rostos para a busca por selfie," : ""} entregar a foto a quem comprar e mostrar seu nome e perfil
           como autor. Pode usar imagens de álbuns publicados (sempre com crédito) para divulgar o WOD Fotos.</li>
         <li><b>Autorizações:</b> cabe a você e ao organizador do evento obter as autorizações necessárias de local e de
           uso de imagem. Fotografe em lugares públicos ou com autorização.</li>
@@ -103,7 +107,7 @@ export default function Termos() {
           exponham alguém ao ridículo. Fotos que alguém peça para tirar do ar devem sair na hora.</li>
         <li><b>Comissão:</b> o WOD Fotos retém um percentual do valor bruto de cada venda, mostrado no seu painel antes de
           você publicar. Os 30 primeiros fotógrafos (Plano Fundador) ficam com 10% para sempre; os demais, com 12%.
-          Sem mensalidade, sem taxa de upload, com a busca por selfie incluída. Além da comissão, cada pedido paga a taxa
+          Sem mensalidade e sem taxa de upload. Além da comissão, cada pedido paga a taxa
           do Pix do Asaas ({brl(pixFeeCents())} por pedido), descontada do repasse. Se o pedido tiver fotos de mais de um
           fotógrafo, a taxa é dividida entre eles na proporção do valor de cada um, e nunca deixa o repasse negativo.
           Mudanças futuras de taxa valem só para vendas novas e são avisadas antes.</li>
@@ -116,9 +120,12 @@ export default function Termos() {
           serviço concorrente nos álbuns.</li>
       </ul>
 
-      <h2 style={S.h2}>8. Busca por selfie e direito de imagem</h2>
+      <h2 style={S.h2}>8. {selfie ? "Busca por selfie e direito" : "Direito"} de imagem</h2>
       <p style={S.p}>
-        A busca por selfie só acontece com a sua autorização, e a selfie não é guardada. Quem aparece numa foto pode
+        {selfie
+          ? "A busca por selfie só acontece com a sua autorização, e a selfie não é guardada. "
+          : "Hoje a busca é só pelo número de peito ou pelo nome do evento. A busca por selfie vem depois e, quando chegar, só vai funcionar com a sua autorização. "}
+        Quem aparece numa foto pode
         tirá-la da busca e da venda a qualquer momento em <Link href="/remover-rosto">Remover minhas fotos</Link>, sem
         precisar justificar. Para menores de idade, o pedido pode ser feito pelo responsável. Os detalhes estão na{" "}
         <Link href="/privacidade">Política de privacidade</Link>.
@@ -127,7 +134,7 @@ export default function Termos() {
       <h2 style={S.h2}>9. Denúncias</h2>
       <p style={S.p}>
         Viu uma foto com direito autoral violado, sua imagem usada de forma indevida ou conteúdo ofensivo? Fale com a
-        gente pelo Instagram <b>@wodfotos</b> ou pelo WhatsApp do WOD Fotos, com o link da foto. Analisamos rápido e
+        gente pelo e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou pelo Instagram <b>@wodfotos</b>, com o link da foto. Analisamos rápido e
         tiramos do ar o que for contestado enquanto apuramos.
       </p>
 
@@ -172,7 +179,7 @@ export default function Termos() {
         vínculo de sociedade ou emprego com os usuários e a falta de exigência de um direito não é renúncia a ele.
       </p>
       <p style={S.p}>
-        Dúvidas, pedidos e reclamações: Instagram <b>@wodfotos</b> ou o WhatsApp informado nas mensagens do WOD Fotos.
+        Dúvidas, pedidos e reclamações: e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou Instagram <b>@wodfotos</b>.
         Fica eleito o foro de Belo Horizonte, MG, salvo o direito do consumidor de usar o foro do seu domicílio.
       </p>
     </div>

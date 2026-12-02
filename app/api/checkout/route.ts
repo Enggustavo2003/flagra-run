@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isUuid } from "@/lib/format";
 import { cleanCpf, createPixPayment, paymentsFake } from "@/lib/payments";
 import { cleanPhone } from "@/lib/phone";
-import { computeTotals, pixFeeCents, splitPixFee, splitTotal } from "@/lib/pricing";
+import { computeTotals, MIN_ORDER_CENTS, pixFeeCents, splitPixFee, splitTotal } from "@/lib/pricing";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   const shares = splitTotal(prices, t.total);
 
   // O Asaas não gera Pix abaixo de R$ 5,00
-  if (t.total < 500) {
+  if (t.total < MIN_ORDER_CENTS) {
     return NextResponse.json(
       { error: "O pedido mínimo é de R$ 5,00. Adicione mais uma foto ao carrinho." },
       { status: 400 }

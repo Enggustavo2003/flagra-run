@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CookieNotice } from "@/components/cookie-notice";
 import { PhotoShield } from "@/components/photo-shield";
 import { CartCount, CartProvider } from "@/components/cart";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/contact";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
               <nav className="main" aria-label="Principal">
                 <Link href="/">Buscar fotos</Link>
-                <Link href="/painel">Sou fotógrafo</Link>
+                <Link href="/fotografos">Sou fotógrafo</Link>
                 <Link href="/carrinho">
                   Carrinho
                   <CartCount />
@@ -54,7 +55,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="wrap">
               <span>© {new Date().getFullYear()} WOD Fotos · Fotos de corridas e eventos esportivos</span>
               <span>
-                <Link href="/termos">Termos de uso</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/cookies">Cookies</Link> ·<Link href="/remover-rosto">Remover minhas fotos</Link> · Pix via Asaas
+                <Link href="/termos">Termos de uso</Link> · <Link href="/privacidade">Privacidade</Link> ·{" "}
+                <Link href="/cookies">Cookies</Link> · <Link href="/remover-rosto">Remover minhas fotos</Link> ·{" "}
+                <Link href="/fotografos">Venda suas fotos</Link> · Pix via Asaas
+              </span>
+              <span>
+                Contato: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                {WHATSAPP_URL && (
+                  <>
+                    {" "}· <a href={WHATSAPP_URL}>WhatsApp</a>
+                  </>
+                )}{" "}
+                · <a href="https://instagram.com/wodfotos">Instagram @wodfotos</a>
               </span>
             </div>
           </footer>

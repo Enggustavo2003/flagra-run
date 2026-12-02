@@ -2,6 +2,9 @@
 export const DISCOUNT_MIN_PHOTOS = 3;
 export const DISCOUNT_PCT = 20;
 
+/** O Asaas não gera Pix abaixo de R$ 5,00: o carrinho avisa e o checkout recusa. */
+export const MIN_ORDER_CENTS = 500;
+
 export function computeTotals(pricesCents: number[]) {
   const subtotal = pricesCents.reduce((s, p) => s + p, 0);
   const discount =

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const metadata = { title: "Cookies" };
 
@@ -57,7 +58,8 @@ export default function Cookies() {
 
       <h2 style={S.h2}>Dúvidas</h2>
       <p style={S.p}>
-        Fale com a gente pelo Instagram <b>@wodfotos</b>. O resto do tratamento de dados está na{" "}
+        Fale com a gente pelo e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou pelo Instagram{" "}
+        <b>@wodfotos</b>. O resto do tratamento de dados está na{" "}
         <Link href="/privacidade">Política de privacidade</Link>.
       </p>
     </div>

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const metadata = { title: "Página não encontrada" };
+
 export default function NotFound() {
   return (
     <div className="wrap" style={{ paddingBlock: "48px 60px" }}>
