@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useCart } from "@/components/cart";
 import { brl } from "@/lib/format";
 import { cleanPhone, formatPhone } from "@/lib/phone";
-import { computeTotals, DISCOUNT_MIN_PHOTOS, DISCOUNT_PCT } from "@/lib/pricing";
+import { computeTotals, DISCOUNT_MIN_PHOTOS, DISCOUNT_PCT, MIN_ORDER_CENTS } from "@/lib/pricing";
 
 export default function Carrinho() {
   const cart = useCart();
@@ -18,10 +18,15 @@ export default function Carrinho() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const t = computeTotals(cart.items.map((i) => i.priceCents));
+  const belowMin = cart.items.length > 0 && t.total < MIN_ORDER_CENTS;
 
   async function pay(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (belowMin) {
+      setError(`O pedido mínimo é de ${brl(MIN_ORDER_CENTS)}. Adicione mais uma foto ao carrinho.`);
+      return;
+    }
     if (name.trim().length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
       setError("Preencha o nome e um e-mail válido para receber as fotos.");
       return;
@@ -180,8 +185,14 @@ export default function Carrinho() {
             <span className="mono">{brl(t.total)}</span>
           </div>
         </div>
+        {belowMin && (
+          <p className="note" role="status">
+            O pedido mínimo é de <b>{brl(MIN_ORDER_CENTS)}</b> (regra do Pix). Faltam{" "}
+            <b>{brl(MIN_ORDER_CENTS - t.total)}</b>: adicione mais uma foto para pagar.
+          </p>
+        )}
         {error && <p className="err">{error}</p>}
-        <button className="btn" disabled={busy}>
+        <button className="btn" disabled={busy || belowMin}>
           {busy ? "Gerando o Pix…" : `Pagar ${brl(t.total)} no Pix`}
         </button>
         <p className="note">
